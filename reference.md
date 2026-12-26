@@ -1,6 +1,6 @@
 # Muse System Files Reference
 
-Snapshot as of: 2026-10-25. Generic reference only. Your tree may be a subset; folders appear as features are used; runtime folders may vary by deployment.
+Snapshot as of: 2026-12-26. Generic reference only. Your tree may be a subset; folders appear as features are used; runtime folders may vary by deployment.
 
 This page mirrors the home directory of a Muse instance, the area shown as “System Files” in the Muse app. System Files is a window into Muse’s own filesystem, not files on your device. This page describes purpose and expected contents at folder and file level only. It does not list file contents, and it does not name any real person, group, project, goal, or chat.
 
@@ -43,19 +43,21 @@ GitHub renders the `<details>` sections below as collapsible. Use your browser�
 - `memory/YYYY-MM-DD.md`
 - `memory/people/`
 - `memory/groups/`
+- `memory/topics/`
+- `memory/products/, memory/shopping/, and memory/log/`
 - `workspace/goals/<goal-slug>/`
 - `workspace/custom-connectors/custom.<provider>/`
-- `side-chats/<chat-id>/`
+- `side-chats/ — side-chat continuity`
 
 ### ■ Do not edit
 
 - `docs/`
 - `config/`
-- `memory/bank/ and memory/index/`
+- `Runtime-managed memory storage`
 - `dreams/`
-- `dreams/YYYY-MM-DD.md`
+- `Dated dream notes`
 - `dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md`
-- `dreams/alignment/raw/ and dreams/alignment/repair/`
+- `dreams/alignment/derived/, dreams/alignment/repair/, and dreams/alignment/topics/`
 - `workspace/system/system_prompt.md`
 - `workspace/ — other working folders`
 - `.ssh/`
@@ -100,14 +102,14 @@ GitHub renders the `<details>` sections below as collapsible. Use your browser�
 <details open>
 <summary><code>docs/</code> — ■ Do not edit</summary>
 
-Purpose: Product documentation for Muse — how skills, connectors, scheduling, artifacts, and related surfaces work. Expected contents: reference documents maintained by the product team. System-provided and replaced on deployment. Read-only reference; do not edit, and do not treat it as the user’s own writing.
+Purpose: Product documentation for Muse — how skills, connectors, scheduling, artifacts, chat, devices, connections, and related surfaces work. Expected contents: reference documents maintained by the product team, including subfolders for chat, devices, and connections where those features exist. System-provided and replaced on deployment. Read-only reference; do not edit, and do not treat it as the user’s own writing.
 
 </details>
 
 <details open>
 <summary><code>config/</code> — ■ Do not edit _[Filesystem only]_</summary>
 
-Purpose: Settings and runtime state for the Muse instance. Expected contents: `home.yaml` (home-level settings), `skills.yaml` (preferred skills and connectors for kinds of task), `workspace-state.json` and related state files, and runtime bookkeeping files. Contents are managed by the app and by Muse’s own settings actions, not by hand-editing.
+Purpose: Settings and runtime state for the Muse instance. Expected contents: `home.yaml` (home-level settings), `skills.yaml` (preferred skills and connectors for kinds of task), `workspace-state.json` and related state files, announcement, feed, ideas, and recent-skills state, filesystem-watch hashes, and other runtime bookkeeping files. Contents are managed by the app and by Muse’s own settings actions, not by hand-editing.
 
 </details>
 
@@ -128,9 +130,17 @@ Purpose: Muse’s memory store — the dated record behind the curated summary i
 
   Pattern folder, as for people. Expected contents: `INDEX.md` plus one `<group>.md` per group or community, holding the user’s role and context for that group.
 
-- **`memory/bank/ and memory/index/`** — ■ Do not edit
+- **`memory/topics/`** — ◐ Edit via Muse _[Appears when used]_
 
-  Expected contents: runtime-managed memory storage. Readable for diagnosis, never edited directly.
+  Pattern folder for longer topic detail behind the curated summary: one `<topic>.md` file per topic that needs more room than `MEMORY.md` should carry. Muse maintains these files and points to them from the summary; corrections are best given in conversation so the summary and the detail stay in agreement.
+
+- **`memory/products/, memory/shopping/, and memory/log/`** — ◐ Edit via Muse _[Appears when used]_
+
+  Pattern folders that appear as those features are used: saved-product and shopping-list records, and memory-maintenance logs. Muse maintains the records; ask Muse to add, remove, or correct entries rather than hand-editing the stored state.
+
+- **`Runtime-managed memory storage`** — ■ Do not edit _[Filesystem only]_
+
+  Expected contents: indexes and other runtime-managed memory storage, whose folder names may vary by deployment. Readable for diagnosis, never edited directly. Earlier deployments showed this storage as visible subfolders; do not rely on a particular folder name being present.
 
 </details>
 
@@ -139,17 +149,17 @@ Purpose: Muse’s memory store — the dated record behind the curated summary i
 
 Purpose: Nightly self-improvement material — how Muse maintains coherence and alignment with the user over time.
 
-- **`dreams/YYYY-MM-DD.md`** — ■ Do not edit
+- **`Dated dream notes`** — ■ Do not edit _[Appears when used]_
 
-  Expected contents: dated self-improvement notes from nightly background processes.
+  Earlier deployments kept dated self-improvement notes here as `dreams/YYYY-MM-DD.md` files. In the current structure those dated files may no longer appear; the background alignment material below is what remains visible. Absence of dated files does not by itself mean background self-improvement has stopped.
 
 - **`dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md`** — ■ Do not edit
 
   Expected contents: a derived synthesis of how Muse and the user relate, built from past interaction by a background pass. It is a summary, not the source of truth, and it changes as new material is derived. Do not edit it as if editing it changes the underlying history.
 
-- **`dreams/alignment/raw/ and dreams/alignment/repair/`** — ■ Do not edit
+- **`dreams/alignment/derived/, dreams/alignment/repair/, and dreams/alignment/topics/`** — ■ Do not edit
 
-  Expected contents: raw and repair material behind the derived summaries. Runtime-managed.
+  Expected contents: the derived synthesis and its state file, repair-thread material behind the derived summaries, and longer background-maintained topic ledgers. Runtime-managed; folder names in this area may vary by deployment.
 
 </details>
 
@@ -164,7 +174,7 @@ Purpose: The working area. Everything Muse creates or works on lives under here,
 
 - **`workspace/goals/<goal-slug>/`** — ◐ Edit via Muse _[Appears when used]_
 
-  Pattern folder, one per goal. Expected contents: `GOAL.md` (Muse’s own notes on the goal, not a document for the user); `files/` (documents for the user that support that goal, written there from the first write, not copied in afterwards); `hidden_files/` (internal bookkeeping — run logs, watermarks, seen lists, source snapshots, and other state the user should not see as goal documents). The `files/` part is user-facing; `GOAL.md` and `hidden_files/` are Muse’s working notes and state.
+  Pattern folder, one per goal or tracked commitment. Expected contents: `GOAL.md` (Muse’s own notes on the goal, not a document for the user); `files/` (documents for the user that support that goal, written there from the first write, not copied in afterwards); `hidden_files/` (internal bookkeeping — run logs, watermarks, seen lists, source snapshots, and other state the user should not see as goal documents); and, where used, `briefs/`, `crons/`, `agent_notes/`, and `references/` for goal briefings, scheduled work, working notes, and source material. The `files/` part is user-facing; the rest is Muse’s working notes and state.
 
 - **`workspace/user/`** — ● Editable
 
@@ -184,14 +194,14 @@ Purpose: The working area. Everything Muse creates or works on lives under here,
 
 - **`workspace/ — other working folders`** — ■ Do not edit _[Filesystem only]_
 
-  Expected contents: runtime and working folders for Muse’s own machinery (agents, scheduling, skills, feed, voice, and similar). Grouped here as a category, not enumerated, because they vary by deployment. Do not treat them as user projects. Project folders the user recognises belong under `your_files/` or under `goals/<goal-slug>/files/`, as above.
+  Expected contents: runtime and working folders for Muse’s own machinery (agents, scheduling and cron state, spaces and space data, feed, proactivity, self-improvement, skills, voice, browser and media working files, and similar), alongside any project reconstruction folders Muse maintains for the user. Grouped here as a category, not enumerated, because they vary by deployment and by what the user has built. Do not treat a folder here as a user document just because it is visible; project folders the user recognises belong under `your_files/` or under `goals/<goal-slug>/files/`, as above, and reconstruction folders are best changed through Muse so their manifests stay accurate.
 
 </details>
 
 <details open>
-<summary><code>side-chats/<chat-id>/</code> — ◐ Edit via Muse _[Appears when used]_</summary>
+<summary><code>side-chats/ — side-chat continuity</code> — ◐ Edit via Muse _[Appears when used]_</summary>
 
-Pattern folder, one per side chat. The folder name is a chat ID, not a title. Expected contents: that chat’s continuity files, including its memory file and its discretion rules (what may be shared, offered, discussed, or done in that chat, including the user’s own rules for it). Side-chat titles are not listed in this reference; the point is the structure, not an inventory of chats.
+Side chats have their own continuity and discretion rules: what may be shared, offered, discussed, or done in that chat, including the user’s own rules for it. Earlier deployments exposed this as a pattern folder, one `<chat-id>/` folder per side chat, with the folder name a chat ID rather than a title. In the current structure that home folder may not appear at all, and continuity may be runtime-managed instead. Either way, do not go looking for a file to hand-edit: give side-chat rules and corrections in conversation, in the chat they belong to. Side-chat titles are not listed in this reference; the point is the structure, not an inventory of chats.
 
 </details>
 
@@ -204,7 +214,7 @@ Purpose: Persistent SSH configuration and keys. Expected contents: SSH configura
 
 - **`Other dot-directories and runtime files`** — ■ Do not edit _[Filesystem only]_
 
-  Examples: cache, local configuration, lock files, data, hooks, prompts, and subscription state. Expected contents: runtime-managed files and folders, not user content. Grouped as a category here, not promised as an exhaustive list, because runtime folders vary by deployment.
+  Examples: cache, local configuration, lock files, data, hooks, channels, agents, prompts, subscription state, home-level voice and video settings, and runtime state files in the home directory itself. Expected contents: runtime-managed files and folders, not user content. Grouped as a category here, not promised as an exhaustive list, because runtime folders vary by deployment and appear as features are used.
 
 ## What this reference does not do
 

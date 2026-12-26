@@ -49,5 +49,7 @@ appear once the corresponding feature has been used.
 
 Your tree may be a subset of this reference. Folders appear as
 features are used, and runtime folders may vary by deployment.
-This reference is a snapshot, dated in the page itself, not a live
-view of any one Muse instance.
+This reference is a snapshot as of 2026-12-26, dated in the page
+itself, not a live view of any one Muse instance. Standard folders
+can appear, move, or stop appearing as Muse changes; where that
+matters, the page says so rather than promising a fixed tree.
